@@ -1,0 +1,31 @@
+# Compilados y generados
+*.apk
+*.aab
+*.aar
+*.dex
+*.class
+build/
+out/
+bin/
+gen/
+.gradle/
+.cxx/
+.externalNativeBuild/
+
+# Configuración local de tu computadora
+local.properties
+*.iml
+*.log
+captures/
+
+# Archivos del IDE que cambian solos
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/caches/
+.idea/libraries/
+.idea/shelf/
+.idea/deploymentTargetSelector.xml
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
