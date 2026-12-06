@@ -28,8 +28,8 @@ public class MecanumDrive {
         imu = hwMap.get(IMU.class, "imu"); //field oriented (il faut regarder le HUB !!)
 
         RevHubOrientationOnRobot RevOrientation = new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
+                RevHubOrientationOnRobot.LogoFacingDirection.RIGHT,
+                RevHubOrientationOnRobot.UsbFacingDirection.UP);
 
         imu.initialize(new IMU.Parameters(RevOrientation));
     }
@@ -54,12 +54,16 @@ public class MecanumDrive {
         backRightMotor.setPower(maxSpeed * (backRightPower / maxPower));
     }
 
-    public void driveFieldRelative(double forward, double strafe, double rotate) {
+    public void driveFieldRelative(
+            double forward,
+            double strafe,
+            double rotate,
+            double headingRadians) {
+
         double theta = Math.atan2(forward, strafe);
         double r = Math.hypot(strafe, forward);
 
-        theta = AngleUnit.normalizeRadians(theta -
-                imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
+        theta = AngleUnit.normalizeRadians(theta - headingRadians);
 
         double newForward = r * Math.sin(theta);
         double newStrafe = r * Math.cos(theta);
